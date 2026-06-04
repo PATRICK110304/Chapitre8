@@ -4,11 +4,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class BookShelf {
-
     private final List<Book> books = new ArrayList<>();
 
     public List<Book> books() {
-        return Collections.unmodifiableList(books);
+        return  Collections.unmodifiableList(books);
     }
 
     public void add(Book... booksToAdd) {
@@ -16,8 +15,9 @@ public class BookShelf {
     }
 
     public List<Book> arrange() {
-        return books.stream()
-                .sorted((b1, b2) -> b1.getTitle().compareTo(b2.getTitle()))
-                .collect(Collectors.toList());
+        return  arrange(Comparator.naturalOrder());
+    }
+    public List<Book> arrange(Comparator<Book> criteria) {
+        return books.stream().sorted(criteria).collect(Collectors.toList());
     }
 }
