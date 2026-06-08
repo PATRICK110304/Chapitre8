@@ -24,5 +24,7 @@
       </library>
     </orderEntry>
     <orderEntry type="library" name="assertj-core-3.27.7" level="project" />
+    <orderEntry type="library" name="junit.jupiter" level="project" />
+    <orderEntry type="library" name="assertj.core" level="project" />
   </component>
 </module>

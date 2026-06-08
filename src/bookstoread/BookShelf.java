@@ -1,13 +1,16 @@
 package bookstoread;
 
+import java.time.Year;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class BookShelf {
+
     private final List<Book> books = new ArrayList<>();
 
     public List<Book> books() {
-        return  Collections.unmodifiableList(books);
+        return Collections.unmodifiableList(books);
     }
 
     public void add(Book... booksToAdd) {
@@ -15,13 +18,23 @@ public class BookShelf {
     }
 
     public List<Book> arrange() {
-        return  arrange(Comparator.naturalOrder());
+        return arrange(Comparator.naturalOrder());
     }
+
     public List<Book> arrange(Comparator<Book> criteria) {
-        return books.stream().sorted(criteria).collect(Collectors.toList());
+        return books.stream()
+                .sorted(criteria)
+                .collect(Collectors.toList());
     }
-    private Book cleanCode;
 
-    cleanCode = new Book("Clean Code", "Robert C. Martin", LocalDate.of(2008, Month.AUGUST, 1));
+    public Map<Year, List<Book>> groupByPublicationYear() {
+        return books.stream()
+                .collect(Collectors.groupingBy(book ->
+                        Year.of(book.getPublishedDate().getYear())));
+    }
 
+    public <K> Map<K, List<Book>> groupBy(Function<Book, K> classifier) {
+        return books.stream()
+                .collect(Collectors.groupingBy(classifier));
+    }
 }
